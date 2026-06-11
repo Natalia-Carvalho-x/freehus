@@ -1,0 +1,1198 @@
+/* ================================================
+   FreeHus — style.css
+   Paleta oficial: amarelo #F5A800 | fundo #F7F7F7
+   ================================================ */
+
+/* -------- VARIÁVEIS DE COR (fácil de mudar depois) -------- */
+:root {
+    --amarelo:       #F5A800;
+    --amarelo-hover: #d9920a;
+    --branco:        #ffffff;
+    --fundo:         #F7F7F7;
+    --texto:         #1a1a1a;
+    --texto-suave:   #666666;
+    --borda:         #e0e0e0;
+    --sombra:        rgba(0, 0, 0, 0.08);
+    --radius:        12px;
+}
+
+/* -------- RESET BÁSICO -------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* -------- NAVBAR -------- */
+.navbar {
+    background: var(--amarelo);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px var(--sombra);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-logo a {
+    color: var(--branco);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 24px;
+}
+
+.navbar-menu a {
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.navbar-menu a:hover {
+    opacity: 1;
+}
+
+/* -------- CONTAINER PRINCIPAL -------- */
+.container {
+    max-width: 420px;
+    margin: 48px auto;
+    padding: 36px 32px;
+    background: var(--branco);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px var(--sombra);
+    flex: 1;
+}
+
+/* -------- TÍTULOS -------- */
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 20px;
+}
+
+p.subtitulo {
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin-bottom: 24px;
+}
+
+/* -------- INPUTS E SELECT -------- */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+    width: 100%;
+    padding: 14px 16px;
+    margin: 8px 0;
+    border: 1.5px solid var(--borda);
+    border-radius: var(--radius);
+    font-size: 15px;
+    color: var(--texto);
+    background: var(--branco);
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--amarelo);
+    box-shadow: 0 0 0 3px rgba(245, 168, 0, 0.15);
+}
+
+/* -------- BOTÃO PRINCIPAL -------- */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--amarelo);
+    color: var(--branco);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--amarelo-hover);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* -------- SEPARADOR "or" -------- */
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.separador::before,
+.separador::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--borda);
+}
+
+/* -------- BOTÕES SOCIAIS -------- */
+.btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    background: var(--branco);
+    border: 1.5px solid var(--borda);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 8px 0;
+    color: var(--texto);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-social:hover {
+    background: var(--fundo);
+    border-color: #bbb;
+}
+
+/* -------- CARDS (histórico / contratação) -------- */
+.card {
+    background: var(--branco);
+    border: 1.5px solid var(--borda);
+    border-left: 4px solid var(--amarelo);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin: 4px 0;
+}
+
+.card p strong {
+    color: var(--texto);
+}
+
+/* -------- RODAPÉ -------- */
+.rodape {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--texto-suave);
+    border-top: 1px solid var(--borda);
+    margin-top: auto;
+}
+
+/* -------- ALERTA DE SUCESSO -------- */
+.alerta-sucesso {
+    background: #e8f8f0;
+    border: 1px solid #27ae60;
+    color: #1e8449;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* -------- ALERTA DE ERRO -------- */
+.alerta-erro {
+    background: #fdecea;
+    border: 1px solid #e74c3c;
+    color: #c0392b;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* -------- RESPONSIVO (telas pequenas) -------- */
+@media (max-width: 480px) {
+    .container {
+        margin: 16px;
+        padding: 24px 20px;
+    }
+
+    .navbar-menu a span {
+        display: none; /* esconde texto, mantém ícone */
+    }
+}
+
+
+/* ================================================
+   SPRINT 2 — Tela de Login
+   ================================================ */
+
+/* Header amarelo do login (só logo, sem menu) */
+.login-topo {
+    background: var(--amarelo);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+}
+
+.login-logo {
+    color: var(--branco);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Área que centraliza o card verticalmente */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px 16px;
+    flex: 1;
+}
+
+/* Card do formulário */
+.login-card {
+    background: var(--branco);
+    border-radius: var(--radius);
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 4px 20px var(--sombra);
+}
+
+.login-card h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 24px;
+    color: var(--texto);
+}
+
+/* Texto de termos no rodapé do card */
+.login-termos {
+    font-size: 12px;
+    color: var(--texto-suave);
+    line-height: 1.6;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Responsivo: tela de login no celular */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 28px 20px;
+        box-shadow: none;
+    }
+    .login-wrapper {
+        padding: 24px 0;
+        background: var(--branco);
+    }
+}
+
+
+/* ================================================
+   SPRINT 3 — Home com Mapa
+   ================================================ */
+
+/* Layout principal: painel + mapa lado a lado */
+.home-wrapper {
+    display: flex;
+    height: calc(100vh - 56px); /* desconta a navbar */
+    overflow: hidden;
+}
+
+/* Painel esquerdo */
+.home-painel {
+    width: 420px;
+    min-width: 320px;
+    background: var(--branco);
+    padding: 24px 20px;
+    overflow-y: auto;
+    box-shadow: 2px 0 12px var(--sombra);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-painel h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+/* Inputs do painel */
+.home-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.home-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 6px 0;
+    background: var(--branco);
+    transition: border-color 0.2s;
+}
+
+.home-input-group:focus-within {
+    border-color: var(--amarelo);
+    box-shadow: 0 0 0 3px rgba(245, 168, 0, 0.15);
+}
+
+/* Linha conectora entre os inputs (estilo Uber) */
+.home-input-group:first-child {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.home-input-group:nth-child(2) {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-top: 0;
+}
+
+.home-input-icon {
+    font-size: 12px;
+    color: var(--texto-suave);
+    flex-shrink: 0;
+}
+
+.home-input {
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: var(--texto);
+    width: 100%;
+    background: transparent;
+    padding: 0;
+}
+
+/* Seções (recentes, favoritos) */
+.home-secao {
+    margin-top: 8px;
+    border-top: 1px solid var(--borda);
+    padding-top: 12px;
+}
+
+.home-secao-titulo {
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.home-secao-lista {
+    margin-top: 8px;
+}
+
+.home-secao-vazio {
+    font-size: 13px;
+    color: var(--texto-suave);
+    padding: 8px 0;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Favoritos */
+.home-favorito {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: background 0.15s;
+}
+
+.home-favorito:hover {
+    background: var(--fundo);
+    padding-left: 8px;
+}
+
+.home-fav-icone {
+    font-size: 20px;
+    background: var(--texto);
+    color: var(--branco);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.home-fav-titulo {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.home-fav-sub {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-top: 2px;
+}
+
+/* Mapa (ocupa o restante da tela) */
+.home-mapa {
+    flex: 1;
+    z-index: 1;
+}
+
+/* Responsivo: empilha em mobile */
+@media (max-width: 768px) {
+    .home-wrapper {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .home-painel {
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .home-mapa {
+        height: 350px;
+    }
+}
+
+
+/* ================================================
+   SPRINT 4 — Cadastro de Usuário
+   ================================================ */
+
+/* Campo de senha com botão olho */
+.campo-senha {
+    position: relative;
+    margin: 8px 0;
+}
+
+.campo-senha input {
+    width: 100%;
+    padding: 14px 48px 14px 16px;
+    border: 1.5px solid var(--borda);
+    border-radius: var(--radius);
+    font-size: 15px;
+    color: var(--texto);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.campo-senha input:focus {
+    border-color: var(--amarelo);
+    box-shadow: 0 0 0 3px rgba(245, 168, 0, 0.15);
+}
+
+.btn-olho {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Link de cadastro/login */
+.link-login {
+    display: block;
+    text-align: center;
+    margin: 16px 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--amarelo);
+    transition: color 0.2s;
+}
+
+.link-login:hover {
+    color: var(--amarelo-hover);
+}
+
+
+/* ================================================
+   SPRINT 5 — Histórico de Contratações
+   ================================================ */
+
+.historico-container {
+    max-width: 640px;
+}
+
+.historico-topo {
+    margin-bottom: 20px;
+}
+
+/* Filtros */
+.historico-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filtro-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--borda);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-suave);
+    background: var(--branco);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filtro-btn:hover {
+    border-color: var(--amarelo);
+    color: var(--amarelo);
+}
+
+.filtro-btn.ativo {
+    background: var(--amarelo);
+    border-color: var(--amarelo);
+    color: var(--branco);
+}
+
+/* Cards do histórico */
+.historico-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.historico-card {
+    background: var(--branco);
+    border: 1.5px solid var(--borda);
+    border-left: 4px solid var(--amarelo);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.historico-card:hover {
+    box-shadow: 0 4px 16px var(--sombra);
+}
+
+.historico-card-topo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.historico-icone {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.historico-servico {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.historico-data {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-top: 2px;
+}
+
+.historico-status {
+    margin-left: auto;
+    background: #e8f8f0;
+    color: #27ae60;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.historico-card-corpo {
+    padding: 12px 16px;
+}
+
+.historico-card-corpo p {
+    font-size: 14px;
+    color: var(--texto-suave);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Estado vazio */
+.historico-vazio {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+
+/* ================================================
+   SPRINT 6 — Prestador de Serviço
+   ================================================ */
+
+.login-topo-sub {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    margin-left: auto;
+    font-weight: 500;
+}
+
+.prestador-boas-vindas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+
+/* ================================================
+   SPRINT 7 — Perfil do Usuário
+   ================================================ */
+
+.perfil-topo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.perfil-avatar {
+    width: 64px;
+    height: 64px;
+    background: var(--amarelo);
+    color: var(--branco);
+    font-size: 28px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.perfil-stats {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.perfil-stat {
+    flex: 1;
+    background: var(--fundo);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    border: 1.5px solid var(--borda);
+}
+
+.perfil-stat-num {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--amarelo);
+}
+
+.perfil-stat-label {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-top: 4px;
+    display: block;
+}
+
+.perfil-secao-titulo {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--borda);
+}
+
+.perfil-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    margin: 12px 0 4px;
+}
+
+.perfil-form input {
+    margin: 0;
+}
+
+.perfil-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1.5px solid var(--borda);
+}
+
+.perfil-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--amarelo);
+    transition: opacity 0.2s;
+}
+
+.perfil-links a:hover {
+    opacity: 0.8;
+}
+
+
+/* ================================================
+   SPRINT 8 — Menu Lateral, Pagamento, Configurações
+   ================================================ */
+
+/* ---- MENU LATERAL ---- */
+.menu-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 0 32px;
+    min-height: calc(100vh - 56px);
+    background: var(--branco);
+}
+
+.menu-topo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 24px 20px;
+    border-bottom: 1.5px solid var(--borda);
+}
+
+.menu-avatar {
+    width: 56px;
+    height: 56px;
+    background: var(--amarelo);
+    color: var(--branco);
+    font-size: 24px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.menu-nome {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+.menu-editar {
+    font-size: 13px;
+    color: var(--amarelo);
+    font-weight: 500;
+}
+
+.menu-lista {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.15s;
+    border-bottom: 1px solid var(--borda);
+}
+
+.menu-item:hover {
+    background: var(--fundo);
+}
+
+.menu-item-icone {
+    font-size: 20px;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.menu-item-texto {
+    flex: 1;
+}
+
+.menu-item-seta {
+    color: var(--texto-suave);
+    font-size: 20px;
+}
+
+.menu-item-suave {
+    color: var(--texto-suave);
+}
+
+.menu-item-sair {
+    color: #e74c3c;
+    border-bottom: none;
+    margin-top: 8px;
+}
+
+.menu-divisor {
+    height: 8px;
+    background: var(--fundo);
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+}
+
+.menu-versao {
+    text-align: center;
+    font-size: 12px;
+    color: var(--texto-suave);
+    padding: 20px;
+}
+
+/* ---- PAGAMENTO ---- */
+.pagamento-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1.5px solid var(--borda);
+    border-radius: var(--radius);
+    margin: 10px 0;
+}
+
+.pagamento-icone {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.pagamento-titulo {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.pagamento-sub {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-top: 2px;
+}
+
+.pagamento-btn-add {
+    margin-left: auto;
+    background: var(--amarelo);
+    color: var(--branco);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.pagamento-badge {
+    margin-left: auto;
+    background: #e8f8f0;
+    color: #27ae60;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+/* ---- CONFIGURAÇÕES ---- */
+.config-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--borda);
+    gap: 16px;
+}
+
+.config-titulo {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.config-sub {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-top: 2px;
+}
+
+/* Toggle switch */
+.config-toggle {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.config-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.config-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #ccc;
+    border-radius: 999px;
+    transition: 0.3s;
+}
+
+.config-slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.config-toggle input:checked + .config-slider {
+    background: var(--amarelo);
+}
+
+.config-toggle input:checked + .config-slider::before {
+    transform: translateX(20px);
+}
+
+.config-link {
+    display: block;
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--amarelo);
+    border-bottom: 1px solid var(--borda);
+    transition: opacity 0.2s;
+}
+
+.config-link:hover {
+    opacity: 0.8;
+}
+
+/* ---- LEGAL ---- */
+.legal-secao {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1.5px solid var(--borda);
+}
+
+.legal-secao h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--texto);
+}
+
+.legal-secao p {
+    font-size: 14px;
+    color: var(--texto-suave);
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+
+/* ================================================
+   SPRINT 9 — Busca de Prestadores
+   ================================================ */
+
+/* Formulário de busca */
+.busca-form {
+    margin-bottom: 8px;
+}
+
+.busca-linha {
+    display: flex;
+    gap: 10px;
+}
+
+.busca-input {
+    flex: 1;
+    padding: 14px 16px;
+    border: 1.5px solid var(--borda);
+    border-radius: var(--radius);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.busca-input:focus {
+    border-color: var(--amarelo);
+    box-shadow: 0 0 0 3px rgba(245, 168, 0, 0.15);
+}
+
+.busca-btn {
+    width: auto;
+    padding: 14px 24px;
+    margin: 0;
+}
+
+/* Lista de prestadores */
+.prestador-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Card do prestador */
+.prestador-card {
+    background: var(--branco);
+    border: 1.5px solid var(--borda);
+    border-radius: var(--radius);
+    padding: 16px;
+    transition: box-shadow 0.2s;
+}
+
+.prestador-card:hover {
+    box-shadow: 0 4px 16px var(--sombra);
+}
+
+.prestador-card-topo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.prestador-card-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--amarelo);
+    color: var(--branco);
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.prestador-card-nome {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+.prestador-card-servico {
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-top: 2px;
+}
+
+.prestador-card-desc {
+    font-size: 13px;
+    color: var(--texto-suave);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--borda);
+}
+
+.prestador-card-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.prestador-card-local {
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.prestador-card-wpp {
+    font-size: 13px;
+    font-weight: 600;
+    color: #25D366;
+    background: #f0fdf4;
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: opacity 0.2s;
+}
+
+.prestador-card-wpp:hover {
+    opacity: 0.8;
+}
